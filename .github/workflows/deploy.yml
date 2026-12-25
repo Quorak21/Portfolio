@@ -56,7 +56,7 @@ jobs:
           printf '%s\n' "${VPS_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
           chmod 644 "${HOME}/.ssh/known_hosts"
 
-          rsync -az --delete \
+          rsync -rlvz --delete --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
             -e "ssh -i ${HOME}/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts" \
             dist/dokkcorp-portfolio/browser/ \
             "${VPS_USER}@${VPS_HOST}:/"
